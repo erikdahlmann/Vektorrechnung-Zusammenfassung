@@ -8,7 +8,7 @@
     <!-- Schriften: früh und nicht render-blockierend laden -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -31,24 +31,26 @@
                         /* Toulmin-Theme wie auf der Analysis-Seite.
                            Die Namen bleiben, damit die Auszeichnung unverändert weiterläuft;
                            nur die Werte kippen von dunkel auf hell. */
+                        /* Millimeterpapier: weißes Blatt, Tinte, Tintenblau als Akzent.
+                           Die alten Namen bleiben, damit die Auszeichnung weiterläuft. */
                         mocha: {
-                            900: '#faf8f3',  /* innerste Fläche (war die dunkelste) */
-                            800: '#ffffff',  /* Kartenfläche */
-                            700: '#f4f1ea',  /* Seitenhintergrund */
-                            600: '#e3ddd0',  /* Linien */
-                            500: '#d6cfc0',  /* kräftigere Linien */
-                            400: '#6b665d',  /* gedämpfte Schrift */
-                            300: '#6b665d',
+                            900: '#f6f8fa',  /* Fläche in einer Karte */
+                            800: '#ffffff',  /* Blatt */
+                            700: 'transparent',  /* Seitengrund: das Raster scheint durch */
+                            600: '#e2e6ea',  /* Linien */
+                            500: '#cfd5dc',  /* kräftigere Linien */
+                            400: '#59626f',  /* gedämpfte Schrift */
+                            300: '#59626f',
                         },
                         creme: {
-                            100: '#22201c',  /* Fließtext dunkel */
-                            200: '#34312b',
-                            300: '#6b665d',  /* gedämpft */
+                            100: '#18202d',  /* Tinte */
+                            200: '#2b3442',
+                            300: '#59626f',  /* gedämpft */
                         },
                         gold: {
-                            300: '#1f6e43',  /* Ergebnis-Hervorhebung (Grün) */
-                            400: '#3a5a78',  /* Akzent Slate-Blau */
-                            500: '#3a5a78',
+                            300: '#1f6e43',  /* Ergebnis (Grün) */
+                            400: '#2a4fa8',  /* Tintenblau */
+                            500: '#2a4fa8',
                         }
                     }
                 }
@@ -59,20 +61,25 @@
     <style>
       /* ================= Toulmin-Theme (wie Analysis-Q1) ================= */
       :root{
-        --bg:#f4f1ea;
+        --bg:#fbfbf9;
         --surface:#ffffff;
-        --ink:#22201c;
-        --muted:#6b665d;
-        --line:#e3ddd0;
-        --accent:#3a5a78;
-        --accent-soft:#e8eef4;
-        --paper:#faf8f3;
+        --ink:#18202d;
+        --muted:#59626f;
+        --line:#e2e6ea;
+        --accent:#2a4fa8;
+        --accent-deep:#1d3a82;
+        --accent-soft:#eaeffb;
+        --paper:#f6f8fa;
+        --raster:224,119,61;          /* Millimeterpapier-Orange als RGB */
+        --x1:#c0392b; --x2:#2e8b57; --x3:#2b6ca3;
+        --ease-out:cubic-bezier(.16,1,.3,1);
         --ok:#2e8b57;
         --ok-deep:#1f6e43;
         --bad:#c0392b;
         --warn:#c9821a;
         --radius:14px;
-        --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
+        --shadow:0 1px 2px rgba(24,32,45,.06),0 12px 28px -14px rgba(24,32,45,.22);
+        interpolate-size: allow-keywords;
       }
 
       body {
@@ -85,7 +92,7 @@
       h1, h2, h3, h4 { line-height: 1.25; letter-spacing: 0; }
 
       /* Bedienelemente und Kleintext in der System-Sans, wie auf der Analysis-Seite */
-      button, input, select, .ui-sans, .int-card, nav, .figcap {
+      button, input, select, .ui-sans, nav, .figcap {
         font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       }
 
@@ -124,7 +131,7 @@
 
       .sidebar-scroll::-webkit-scrollbar { width: 7px; }
       .sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
-      .sidebar-scroll::-webkit-scrollbar-thumb { background: #d6cfc0; border-radius: 4px; }
+      .sidebar-scroll::-webkit-scrollbar-thumb { background: #cfd5dc; border-radius: 4px; }
 
       .animation-fade-in { animation: fadeUp .28s ease forwards; }
       @keyframes fadeUp { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
@@ -136,29 +143,6 @@
 
       details > summary { list-style: none; }
       details > summary::-webkit-details-marker { display: none; }
-
-      /* Kapitelband über jedem Thema (entspricht .chapter-head der Analysis-Seite) */
-      .topic-head {
-        background: linear-gradient(135deg,#33506e,#2b3f54);
-        color: #fff;
-        border-radius: 18px;
-        padding: 26px 30px;
-        margin: 0 0 1.75rem;
-        box-shadow: var(--shadow);
-        position: relative;
-        overflow: hidden;
-      }
-      .topic-head::after {
-        content: ""; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
-        background: radial-gradient(circle, rgba(255,255,255,.10), transparent 60%);
-      }
-      .topic-head .inner { position: relative; z-index: 1; }
-      .topic-head .crumb {
-        font-family: system-ui, sans-serif; font-size: .72rem; font-weight: 700;
-        letter-spacing: .16em; text-transform: uppercase; color: #c3d3e4;
-      }
-      .topic-head h2 { font-size: 1.95rem; margin: .15em 0 0; color: #fff; font-weight: 600; }
-      @media (max-width: 860px) { .topic-head { padding: 20px 22px; } .topic-head h2 { font-size: 1.55rem; } }
 
       /* --- Interaktive Aufgaben --- */
       .int-input {
@@ -258,16 +242,191 @@
 
       html { scroll-behavior: smooth; }
       ::selection { background: rgba(58, 90, 120, 0.18); }
-      .int-card { animation: fadeUp 0.3s ease forwards; }
+      .int-card { animation: none; }
+
+      /* ================= Millimeterpapier ================= */
+      body { background: var(--bg); color: var(--ink); caret-color: var(--accent); }
+      h1, h2, h3, h4, .barlow { font-family: 'Barlow', system-ui, sans-serif; letter-spacing: .005em; }
+      h3 { font-weight: 600; }
+      button, input, select, .ui-sans, nav, .figcap, .feedback, .btn-check, .btn-ghost, .btn-accent { font-family: 'Barlow', system-ui, sans-serif; }
+      ::selection { background: rgba(42, 79, 168, .16); }
+
+      /* Der Seitengrund ist Millimeterpapier: 1 mm, 5 mm und 10 mm.
+         local: Das Raster wandert beim Scrollen mit dem Blatt. */
+      #main-content {
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(to right, rgba(var(--raster), .26) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(var(--raster), .26) 1px, transparent 1px),
+          linear-gradient(to right, rgba(var(--raster), .13) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(var(--raster), .13) 1px, transparent 1px),
+          linear-gradient(to right, rgba(var(--raster), .06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(var(--raster), .06) 1px, transparent 1px);
+        background-size: 60px 60px, 60px 60px, 30px 30px, 30px 30px, 6px 6px, 6px 6px;
+        background-attachment: local;
+        scrollbar-color: #c3cad3 transparent;
+      }
+      #main-content::-webkit-scrollbar { width: 10px; }
+      #main-content::-webkit-scrollbar-thumb { background: #c3cad3; border-radius: 6px; border: 3px solid var(--bg); }
+
+      /* Blätter: weiß, mit weichem Schatten, auf dem Raster */
+      #main-content .bg-mocha-800 { box-shadow: 0 1px 1px rgba(24,32,45,.05), 0 8px 18px -12px rgba(24,32,45,.22); border-color: var(--line); }
+      #main-content .shadow-inner { box-shadow: none; }
+      #main-content .rounded-2xl { border-radius: 6px; }
+      #main-content .rounded-xl { border-radius: 5px; }
+
+      /* ---------- Kapitelkopf: Titel und Achsenkreuz auf dem Raster ---------- */
+      .topic-head {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 28px;
+        margin: 0 0 2.25rem; padding: 6px 0 18px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .topic-head h2 {
+        font-family: 'Barlow', system-ui, sans-serif; font-weight: 700;
+        font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.05; letter-spacing: -.01em;
+        color: var(--ink); margin: 0; text-wrap: balance;
+      }
+      .kopf-meta { display: flex; align-items: center; gap: 14px; margin-top: 14px; font-family: 'Barlow', system-ui, sans-serif; }
+      .kopf-nr { font-weight: 600; font-size: .95rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .kopf-ticks { display: flex; align-items: flex-end; gap: 7px; height: 14px; }
+      .kopf-ticks i { width: 2px; height: 7px; background: #b9c0c9; }
+      .kopf-ticks i:nth-child(5n) { height: 11px; }
+      .kopf-ticks i.besucht { background: #7f97cf; }
+      .kopf-ticks i.an { background: var(--accent); width: 3px; height: 14px; }
+      .kopf-achsen { width: 230px; height: auto; overflow: visible; }
+      .kopf-achsen text { font-family: 'Source Serif 4', Georgia, serif; font-style: italic; font-size: 16px; }
+      .kopf-achsen tspan.idx { font-style: normal; font-size: 11px; }
+      .kopf-achsen .achse { stroke-width: 2.2; stroke-linecap: round; fill: none; }
+      .kopf-achsen .hilfe { stroke: #8b94a1; stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+      .kopf-achsen .vektor { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; fill: none; }
+      .topic-head.zeichnet .zug.schnell { animation-duration: .35s; }
+
+      /* Zeichnen beim Kapitelwechsel: erst die Achsen, dann der Weg, dann der Pfeil */
+      .topic-head.zeichnet .zug { stroke-dasharray: 1; stroke-dashoffset: 1; animation: zeichnen .45s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+      .topic-head.zeichnet .auf { opacity: 0; animation: auftauchen .2s ease-out forwards; animation-delay: var(--d, 0s); }
+      .topic-head.zeichnet .punkt { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: punkt .25s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+      .topic-head.zeichnet h2 { animation: titel .6s var(--ease-out) backwards; }
+      @keyframes zeichnen { to { stroke-dashoffset: 0; } }
+      @keyframes auftauchen { to { opacity: 1; } }
+      @keyframes punkt { 60% { transform: scale(1.35); } to { transform: scale(1); } }
+      @keyframes titel { from { opacity: .2; transform: translateY(8px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -10% 0); } }
+
+      /* Inhalt kommt beim Kapitelwechsel kurz herein, ist aber nie ganz unsichtbar */
+      .animation-fade-in { animation: none; }
+      .kapitel-ein { animation: kapitelEin .5s var(--ease-out) backwards; }
+      @keyframes kapitelEin { from { opacity: .3; transform: translateY(14px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+
+      /* Lesefortschritt im Kapitel */
+      #lesefortschritt { position: fixed; top: 0; right: 0; left: 0; height: 3px; z-index: 30; pointer-events: none; }
+      #lesefortschritt i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .12s linear; }
+      @media (min-width: 768px) { #lesefortschritt { left: 308px; } }
+
+      /* Weiter und zurück am Kapitelende */
+      .kapitel-weiter { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 3.5rem; margin-bottom: 1rem; }
+      .kapitel-weiter button {
+        display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 16px 20px;
+        background: #fff; border: 1.5px solid var(--line); border-radius: 6px; cursor: pointer;
+        box-shadow: var(--shadow); transition: border-color .15s, background-color .15s;
+      }
+      .kapitel-weiter button:hover { border-color: var(--accent); background: var(--accent-soft); }
+      .kapitel-weiter .richtung { font-size: .82rem; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+      .kapitel-weiter .ziel { font-size: 1.1rem; font-weight: 600; color: var(--ink); }
+      .kapitel-weiter .naechstes { text-align: right; align-items: flex-end; grid-column: 2; }
+      .kapitel-weiter svg { width: 16px; height: 16px; transition: transform .2s var(--ease-out); }
+      .kapitel-weiter .naechstes:hover svg { transform: translateX(3px); }
+      .kapitel-weiter .voriges:hover svg { transform: translateX(-3px); }
+
+      /* ---------- Kapitelleiste ---------- */
+      nav.leiste { background: #fff; }
+      nav.leiste h1 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 700; letter-spacing: -.005em; }
+      .nav-fortschritt { padding: 0 10px 8px; font-size: .8rem; color: var(--muted); font-weight: 500; }
+      .nav-fortschritt .balken { height: 4px; border-radius: 2px; background: #e6eaef; margin-top: 6px; overflow: hidden; }
+      .nav-fortschritt .balken i { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform .6s var(--ease-out); }
+      .nav-item { font-family: 'Barlow', system-ui, sans-serif; font-size: .9rem; font-weight: 500; line-height: 1.2; color: var(--ink); padding: 5px 10px; }
+      .nav-item:hover { background: var(--paper); }
+      .nav-item.active { background: var(--accent-soft); color: var(--accent-deep); border-color: transparent; font-weight: 600; }
+      .nav-num { background: #edf0f3; color: var(--muted); font-size: .72rem; width: 22px; height: 22px; transition: background-color .2s, color .2s; }
+      .nav-item.besucht .nav-num { background: #dbe3f5; color: var(--accent); }
+      .nav-item.active .nav-num { background: var(--accent); color: #fff; }
+      .nav-pfeil { width: 22px; height: 10px; flex: none; color: var(--accent); }
+      .nav-pfeil path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: zeichnen .45s var(--ease-out) .05s forwards; }
+
+      /* ---------- Bedienelemente ---------- */
+      .btn-check { background: var(--accent); border-color: var(--accent); border-radius: 10px; font-weight: 600; font-size: .95rem; letter-spacing: .01em; transition: background-color .15s, transform .1s; }
+      .btn-check:hover, .btn-accent:hover { filter: none; background: var(--accent-deep); border-color: var(--accent-deep); }
+      .btn-check:active, .btn-accent:active, .btn-ghost:active { transform: scale(.97); }
+      .btn-accent { background: var(--accent); border-color: var(--accent); }
+      .int-input:focus { box-shadow: 0 0 0 3px rgba(42, 79, 168, .18); }
+      .int-input { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.02rem; }
+      .int-input::placeholder { color: #8f98a4; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-style: normal; }
+      .choice-opt.selected { background: var(--accent-soft); }
+
+      /* Lösungen klappen weich auf (wo der Browser es kann) */
+      details::details-content { block-size: 0; overflow: hidden; transition: block-size .35s var(--ease-out), content-visibility .35s allow-discrete; }
+      details[open]::details-content { block-size: auto; }
+      #main-content .border-mocha-700 { border-color: var(--line); }
+      #main-content details > summary {
+        display: inline-flex; background: none; border: 0; padding: 4px 0; border-radius: 0;
+        font-family: 'Barlow', system-ui, sans-serif; font-weight: 600; font-size: 1rem; color: var(--accent);
+        transition: color .15s;
+      }
+      #main-content details > summary:hover { background: none; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+
+      /* Aufgaben: Abschnitte auf einem Blatt, getrennt durch Haarlinien */
+      .aufgaben-liste > .aufgabe-abschnitt { padding: 22px 0 18px; border-top: 1px solid var(--line); }
+      .aufgaben-liste > .aufgabe-abschnitt:first-child { border-top: 0; padding-top: 12px; }
+      .aufgabe-abschnitt > div, .aufgabe-abschnitt details > div { max-width: 72ch; }
+      .feedback.ok::before {
+        content: ""; display: inline-block; width: 15px; height: 15px; margin-right: 7px; vertical-align: -2px;
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+                mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+
+      /* Blätter erscheinen beim Scrollen: vom sichtbaren Zustand aus, einmal */
+      .blatt-wartet { opacity: .35; transform: translateY(22px); }
+      .blatt-da { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+
+      /* Rückmeldung: richtig springt kurz auf, falsch schüttelt kurz */
+      .feedback.ok { animation: richtig .35s var(--ease-out); }
+      .feedback.bad { animation: falsch .32s ease-in-out; }
+      @keyframes richtig { from { transform: scale(.94); opacity: .4; } to { transform: none; opacity: 1; } }
+      @keyframes falsch { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+      @media (max-width: 860px) {
+        .topic-head { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .kopf-achsen { grid-row: 1; justify-self: end; width: 150px; margin-bottom: -6px; }
+        .kopf-achsen text { font-size: 22px; }
+        .kopf-achsen tspan.idx { font-size: 15px; }
+        .kopf-ticks { gap: 5px; }
+        .topic-head h2 { font-size: 2rem; hyphens: auto; }
+        .kopf-meta { flex-wrap: wrap; gap: 8px; }
+        .kopf-ticks { flex-wrap: nowrap; }
+        nav.leiste .erik-recht { padding: 4px 12px 8px; font-size: 12px; }
+        .kapitel-weiter { grid-template-columns: 1fr; }
+        .kapitel-weiter .naechstes { grid-column: 1; grid-row: 1; }
+      }
+      @media print { .blatt-wartet { opacity: 1; transform: none; } #lesefortschritt, .kapitel-weiter { display: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .topic-head.zeichnet .zug, .topic-head.zeichnet .auf, .topic-head.zeichnet .punkt, .topic-head.zeichnet h2,
+        .nav-pfeil path { animation: none; stroke-dashoffset: 0; opacity: 1; transform: none; }
+        .kapitel-ein { animation: kapitelEinRuhig .25s ease-out backwards; }
+        .blatt-wartet { transform: none; }
+        .blatt-da { transition: opacity .3s ease-out; }
+        @keyframes kapitelEinRuhig { from { opacity: .4; } to { opacity: 1; } }
+        .feedback.bad { animation: none; }
+        details::details-content { transition: none; }
+        html { scroll-behavior: auto; }
+      }
     </style>
 </head>
 <body class="flex flex-col md:flex-row h-screen w-full overflow-hidden">
 
-    <nav class="w-full md:w-[308px] md:h-screen shrink-0 bg-[#efeae0] border-b md:border-b-0 md:border-r border-mocha-600 flex flex-col z-20">
-        <div class="p-4 md:p-[22px] border-b border-mocha-600 flex items-center justify-between gap-4">
+    <nav class="leiste w-full md:w-[308px] md:h-screen shrink-0 bg-white border-b md:border-b-0 md:border-r border-mocha-600 flex flex-col z-20">
+        <div class="p-4 md:px-[22px] md:py-4 border-b border-mocha-600 flex items-center justify-between gap-4">
             <div class="min-w-0">
                 <h1 class="text-2xl font-bold text-creme-100">Vektorgeometrie</h1>
-                <p class="text-creme-300 text-[.74rem] mt-1 uppercase tracking-[.14em] ui-sans">Abitur Zusammenfassung &amp; Übungen</p>
+                <p class="text-creme-300 text-[.8rem] mt-0.5 ui-sans">Zusammenfassung und Übungen fürs Abitur</p>
             </div>
             <button id="navToggle" type="button" aria-expanded="false" aria-controls="nav-container"
                     class="md:hidden shrink-0 flex items-center gap-2 px-3 py-2 rounded-lg btn-accent text-white text-sm font-semibold">
@@ -276,11 +435,12 @@
             </button>
         </div>
 
-        <div class="hidden md:flex md:flex-1 flex-col overflow-y-auto sidebar-scroll p-4 gap-1.5 max-h-[65vh] md:max-h-none" id="nav-container">
+        <div class="hidden md:flex md:flex-1 flex-col overflow-y-auto sidebar-scroll px-3 py-3 gap-0.5 max-h-[65vh] md:max-h-none" id="nav-container">
             <!-- Navigation wird generiert -->
         </div>
     <!-- rechtliches --><style>.erik-recht{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:18px 12px 22px;opacity:.75}.erik-recht a{color:inherit}@media print{.erik-recht{display:none}}</style><footer class="erik-recht"><a href="https://dm-pkg.de/impressum.html">Impressum</a> · <a href="https://dm-pkg.de/datenschutz.html">Datenschutz</a></footer><!-- /rechtliches --></nav>
 
+    <div id="lesefortschritt" aria-hidden="true"><i></i></div>
     <main class="flex-1 min-h-0 md:h-screen overflow-y-auto p-6 md:p-12 relative bg-mocha-700" id="main-content">
         <!-- Inhalte werden generiert -->
     </main>
@@ -306,32 +466,39 @@
         }
 
         function draw3DSystem(ctx, width, height, origin, boxSize) {
-            ctx.strokeStyle = 'rgba(120, 112, 98, 0.22)'; ctx.lineWidth = 1;
+            // Kästchenraster dezent, Achsen in ihren Bedeutungsfarben (x1 rot, x2 grün, x3 blau)
+            ctx.strokeStyle = 'rgba(89, 98, 111, 0.16)'; ctx.lineWidth = 1;
             const gridStartX = (origin.x % boxSize + boxSize) % boxSize;
             for (let x = gridStartX; x < width; x += boxSize) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke(); }
             const gridStartY = (origin.y % boxSize + boxSize) % boxSize;
             for (let y = gridStartY; y < height; y += boxSize) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke(); }
-            ctx.strokeStyle = '#8a857c'; ctx.fillStyle = '#22201c'; ctx.lineWidth = 2.5;
-            const drawArr = (x, y, angle) => {
+            const FARBE = { x1: '#c0392b', x2: '#2e8b57', x3: '#2b6ca3' };
+            const drawArr = (x, y, angle, farbe) => {
                 ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
-                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-12, -6); ctx.lineTo(-12, 6);
-                ctx.fillStyle = '#8a857c'; ctx.fill(); ctx.restore();
+                ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-12, -6); ctx.lineTo(-12, 6); ctx.closePath();
+                ctx.fillStyle = farbe; ctx.fill(); ctx.restore();
             };
-            const maxTicks = 7; 
+            const achse = (x0, y0, x1, y1, winkel, farbe, name, lx, ly) => {
+                ctx.strokeStyle = farbe; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+                drawArr(x1, y1, winkel, farbe);
+                ctx.fillStyle = farbe; ctx.font = 'italic bold 16px Georgia, serif'; ctx.fillText(name, lx, ly);
+            };
+            const maxTicks = 7;
             const startX2 = origin.x - maxTicks * boxSize - 25; const endX2 = origin.x + maxTicks * boxSize + 25;
-            ctx.beginPath(); ctx.moveTo(startX2, origin.y); ctx.lineTo(endX2, origin.y); ctx.stroke(); drawArr(endX2, origin.y, 0); ctx.font = 'bold 16px sans-serif'; ctx.fillText('x₂', endX2 + 5, origin.y - 15);
+            achse(startX2, origin.y, endX2, origin.y, 0, FARBE.x2, 'x₂', endX2 + 5, origin.y - 15);
             const startX3 = origin.y + maxTicks * boxSize + 25; const endX3 = origin.y - maxTicks * boxSize - 25;
-            ctx.beginPath(); ctx.moveTo(origin.x, startX3); ctx.lineTo(origin.x, endX3); ctx.stroke(); drawArr(origin.x, endX3, -Math.PI / 2); ctx.fillText('x₃', origin.x - 30, endX3 + 15);
+            achse(origin.x, startX3, origin.x, endX3, -Math.PI / 2, FARBE.x3, 'x₃', origin.x - 30, endX3 + 15);
             const startX1_x = origin.x + maxTicks * (boxSize / 2) + 25; const startX1_y = origin.y - maxTicks * (boxSize / 2) - 25; const endX1_x = origin.x - maxTicks * (boxSize / 2) - 25; const endX1_y = origin.y + maxTicks * (boxSize / 2) + 25;
-            ctx.beginPath(); ctx.moveTo(startX1_x, startX1_y); ctx.lineTo(endX1_x, endX1_y); ctx.stroke(); drawArr(endX1_x, endX1_y, 3 * Math.PI / 4); ctx.fillText('x₁', endX1_x - 25, endX1_y + 15);
+            achse(startX1_x, startX1_y, endX1_x, endX1_y, 3 * Math.PI / 4, FARBE.x1, 'x₁', endX1_x - 25, endX1_y + 15);
             ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 1.5;
             for (let i = -maxTicks; i <= maxTicks; i++) {
                 if (i === 0) continue;
-                let tx2 = origin.x + i * boxSize; ctx.beginPath(); ctx.moveTo(tx2, origin.y - 4); ctx.lineTo(tx2, origin.y + 4); ctx.stroke(); ctx.fillText(i, tx2, origin.y + 18);
-                let ty3 = origin.y - i * boxSize; ctx.beginPath(); ctx.moveTo(origin.x - 4, ty3); ctx.lineTo(origin.x + 4, ty3); ctx.stroke(); ctx.fillText(i, origin.x - 18, ty3);
-                let tx1 = origin.x - i * (boxSize / 2); let ty1 = origin.y + i * (boxSize / 2); ctx.beginPath(); ctx.moveTo(tx1 - 3, ty1 - 3); ctx.lineTo(tx1 + 3, ty1 + 3); ctx.stroke(); ctx.fillText(i, tx1, ty1 - 14);
+                let tx2 = origin.x + i * boxSize; ctx.strokeStyle = ctx.fillStyle = FARBE.x2; ctx.beginPath(); ctx.moveTo(tx2, origin.y - 4); ctx.lineTo(tx2, origin.y + 4); ctx.stroke(); ctx.fillText(i, tx2, origin.y + 18);
+                let ty3 = origin.y - i * boxSize; ctx.strokeStyle = ctx.fillStyle = FARBE.x3; ctx.beginPath(); ctx.moveTo(origin.x - 4, ty3); ctx.lineTo(origin.x + 4, ty3); ctx.stroke(); ctx.fillText(i, origin.x - 18, ty3);
+                let tx1 = origin.x - i * (boxSize / 2); let ty1 = origin.y + i * (boxSize / 2); ctx.strokeStyle = ctx.fillStyle = FARBE.x1; ctx.beginPath(); ctx.moveTo(tx1 - 3, ty1 - 3); ctx.lineTo(tx1 + 3, ty1 + 3); ctx.stroke(); ctx.fillText(i, tx1, ty1 - 14);
             }
-            ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#18202d'; ctx.strokeStyle = '#18202d';
         }
 
         // --- Themen ---
@@ -370,6 +537,7 @@
         function showTopic(id, updateHash = true) {
             if (!topics.some(t => t.id === id)) return;
             activeTopicId = id;
+            besucht.add(id);
             renderNav();
             renderContent();
             const main = document.getElementById('main-content');
@@ -380,15 +548,114 @@
             }
         }
 
+        // --- Gestaltung: Kapitelkopf, Fortschritt, Weiter-Knöpfe ---
+        // Besuchte Kapitel merkt sich nur dieser Browser.
+        const BESUCHT_KEY = 'vektor-besucht';
+        const besucht = new Set();
+        try { JSON.parse(localStorage.getItem(BESUCHT_KEY) || '[]').forEach(id => besucht.add(id)); } catch (e) {}
+        function besuchtSpeichern() { try { localStorage.setItem(BESUCHT_KEY, JSON.stringify([...besucht])); } catch (e) {} }
+
+        // Je Kapitel ein anderer Punkt P(x1|x2|x3) für den Pfeil im Kopf
+        const KOPF_PUNKTE = [[3,4,4],[2,4,3],[3,3,4],[2,4,4],[3,2,3],[1,4,3],[2,3,4],[3,4,2],[2,2,4],[1,3,4],[3,4,3],[2,4,2],[3,3,3],[1,4,4],[2,3,3],[3,2,4],[2,4,4]];
+        const esc = t => t.replace(/[&<>"]/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[z]));
+
+        function achsenSVG(idx) {
+            const O = { x: 110, y: 104 }, e = 22;
+            const pr = (a, b, c) => ({ x: O.x - a * e / 2 + b * e, y: O.y + a * e / 2 - c * e });
+            const [a, b, c] = KOPF_PUNKTE[idx % KOPF_PUNKTE.length];
+            const A = pr(a, 0, 0), B = pr(a, b, 0), P = pr(a, b, c);
+            const x1 = pr(4.2, 0, 0), x2 = pr(0, 5, 0), x3 = pr(0, 0, 4.4);
+            const spitze = (q, r, farbe, d) => {
+                const w = Math.atan2(r.y - q.y, r.x - q.x), l = 9, s = 0.45;
+                const p1 = `${r.x},${r.y}`, p2 = `${r.x - l * Math.cos(w - s)},${r.y - l * Math.sin(w - s)}`, p3 = `${r.x - l * Math.cos(w + s)},${r.y - l * Math.sin(w + s)}`;
+                return `<polygon class="auf" style="--d:${d}s" points="${p1} ${p2} ${p3}" fill="${farbe}"/>`;
+            };
+            const linie = (q, r, kl, farbe, d) => `<line class="${kl}" pathLength="1" style="--d:${d}s" x1="${q.x}" y1="${q.y}" x2="${r.x}" y2="${r.y}"${farbe ? ` stroke="${farbe}"` : ''}/>`;
+            return `<svg class="kopf-achsen" viewBox="0 0 240 170" role="img" aria-label="Achsenkreuz mit dem Ortsvektor zum Punkt P(${a}|${b}|${c})">
+                ${linie(O, x1, 'achse zug', 'var(--x1)', 0)}${spitze(O, x1, 'var(--x1)', .3)}
+                ${linie(O, x2, 'achse zug', 'var(--x2)', .05)}${spitze(O, x2, 'var(--x2)', .35)}
+                ${linie(O, x3, 'achse zug', 'var(--x3)', .1)}${spitze(O, x3, 'var(--x3)', .4)}
+                <text class="auf" style="--d:.35s" x="${x1.x - 22}" y="${x1.y + 4}" fill="var(--x1)">x<tspan class="idx" dy="4">1</tspan></text>
+                <text class="auf" style="--d:.4s" x="${x2.x - 10}" y="${x2.y + 22}" fill="var(--x2)">x<tspan class="idx" dy="4">2</tspan></text>
+                <text class="auf" style="--d:.45s" x="${x3.x + 8}" y="${x3.y + 12}" fill="var(--x3)">x<tspan class="idx" dy="4">3</tspan></text>
+                <polyline class="hilfe auf" style="--d:.42s" points="${A.x},${A.y} ${B.x},${B.y} ${P.x},${P.y}"/>
+                ${linie(O, P, 'vektor zug schnell', '', .5)}${spitze(O, P, 'var(--ink)', .8)}
+                <circle class="punkt" style="--d:.8s" cx="${P.x}" cy="${P.y}" r="4" fill="#fff" stroke="var(--ink)" stroke-width="2.2"/>
+                <text class="auf" style="--d:.82s" x="${P.x + 8}" y="${P.y - 6}" fill="var(--ink)">P</text>
+            </svg>`;
+        }
+
+        let zuletztGezeichnet = null;
+        function kapitelGestalten() {
+            const main = document.getElementById('main-content');
+            const idx = topics.findIndex(t => t.id === activeTopicId);
+            const neu = zuletztGezeichnet !== activeTopicId;
+            zuletztGezeichnet = activeTopicId;
+            besucht.add(activeTopicId); besuchtSpeichern();
+
+            const head = main.querySelector('.topic-head');
+            if (head) {
+                const titel = esc(head.querySelector('h2').textContent.trim());
+                const ticks = topics.map((t, i) => `<i class="${i === idx ? 'an' : besucht.has(t.id) ? 'besucht' : ''}"></i>`).join('');
+                head.innerHTML = `<div class="kopf-text"><h2>${titel}</h2>
+                    <div class="kopf-meta"><span class="kopf-nr">Kapitel ${idx + 1} / ${topics.length}</span><span class="kopf-ticks" aria-hidden="true">${ticks}</span></div></div>
+                    ${achsenSVG(idx)}`;
+                head.classList.toggle('zeichnet', neu);
+                // Endzustand sicher setzen, auch wenn der Browser die Animation drosselt
+                if (neu) setTimeout(() => head.classList.remove('zeichnet'), 1300);
+            }
+            if (neu && main.firstElementChild) main.firstElementChild.classList.add('kapitel-ein');
+
+            const pfeilL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+            const pfeilR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+            const vor = topics[idx - 1], nach = topics[idx + 1];
+            let knoepfe = '';
+            if (vor) knoepfe += `<button type="button" class="voriges" onclick="showTopic('${vor.id}')"><span class="richtung">${pfeilL} Voriges Kapitel</span><span class="ziel">${esc(vor.title)}</span></button>`;
+            if (nach) knoepfe += `<button type="button" class="naechstes" onclick="showTopic('${nach.id}')"><span class="richtung">Nächstes Kapitel ${pfeilR}</span><span class="ziel">${esc(nach.title)}</span></button>`;
+            main.insertAdjacentHTML('beforeend', `<nav class="kapitel-weiter max-w-5xl mx-auto" aria-label="Kapitel wechseln">${knoepfe}</nav>`);
+            lesefortschritt();
+            blaetterBeobachten(main, neu);
+        }
+
+        // Blätter unterhalb der ersten Ansicht kommen beim Scrollen herein (einmal je Kapitel)
+        let blattBeobachter = null;
+        function blaetterBeobachten(main, neu) {
+            if (blattBeobachter) blattBeobachter.disconnect();
+            if (!neu || !('IntersectionObserver' in window)) return;
+            const unten = main.getBoundingClientRect().bottom;
+            const blaetter = [...main.querySelectorAll('.bg-mocha-800.rounded-2xl, .kapitel-weiter')]
+                .filter(el => !el.parentElement.closest('.bg-mocha-800') && el.getBoundingClientRect().top > unten);
+            blattBeobachter = new IntersectionObserver(eintraege => {
+                eintraege.forEach(e => {
+                    if (!e.isIntersecting) return;
+                    e.target.classList.add('blatt-da');
+                    e.target.classList.remove('blatt-wartet');
+                    blattBeobachter.unobserve(e.target);
+                });
+            }, { root: main, rootMargin: '0px 0px -8% 0px' });
+            blaetter.forEach(el => { el.classList.add('blatt-wartet'); blattBeobachter.observe(el); });
+        }
+
+        function lesefortschritt() {
+            const main = document.getElementById('main-content');
+            const bar = document.querySelector('#lesefortschritt i');
+            if (!main || !bar) return;
+            const max = main.scrollHeight - main.clientHeight;
+            bar.style.transform = `scaleX(${max > 0 ? Math.min(1, main.scrollTop / max) : 0})`;
+        }
+
         // --- UI Hilfsfunktionen ---
         function renderNav() {
             const container = document.getElementById('nav-container');
             container.innerHTML = '';
+            const anzahl = topics.filter(t => besucht.has(t.id) || t.id === activeTopicId).length;
+            container.insertAdjacentHTML('beforeend', `<div class="nav-fortschritt">${anzahl} von ${topics.length} Kapiteln angesehen<div class="balken"><i style="transform:scaleX(${anzahl / topics.length})"></i></div></div>`);
             topics.forEach((topic, index) => {
                 const btn = document.createElement('button');
                 const isActive = topic.id === activeTopicId;
-                btn.className = `nav-item ${isActive ? 'active' : ''}`;
-                btn.innerHTML = `<span class="nav-num">${index + 1}</span><span class="nav-t">${topic.title}</span>`;
+                btn.className = `nav-item ${isActive ? 'active' : ''} ${besucht.has(topic.id) ? 'besucht' : ''}`;
+                btn.innerHTML = `<span class="nav-num">${index + 1}</span><span class="nav-t">${topic.title}</span>`
+                    + (isActive ? '<svg class="nav-pfeil" viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M1 5h19M15 1l5 4-5 4"/></svg>' : '');
                 btn.setAttribute('aria-current', isActive ? 'true' : 'false');
                 btn.onclick = () => showTopic(topic.id);
                 container.appendChild(btn);
@@ -414,12 +681,12 @@
 
         // --- Übungsaufgaben Renderer ---
         function renderExercises(exList) {
-            let html = `<div class="mt-16 bg-mocha-800 p-6 md:p-8 rounded-2xl shadow-lg border border-mocha-600">
-                <h3 class="text-2xl font-bold text-gold-400 mb-6 border-b border-mocha-600 pb-2">Übungsaufgaben</h3>
-                <div class="space-y-6">`;
+            let html = `<div class="max-w-5xl mx-auto"><div class="blatt mt-16 bg-mocha-800 p-6 md:p-8 rounded-2xl shadow-lg border border-mocha-600">
+                <h3 class="text-2xl font-bold text-gold-400 mb-2">Übungsaufgaben</h3>
+                <div class="aufgaben-liste">`;
             exList.forEach((ex, i) => {
                 html += `
-                    <div class="bg-mocha-900 p-5 rounded-xl border border-mocha-600 shadow-inner">
+                    <div class="aufgabe-abschnitt">
                         <h4 class="font-bold text-creme-100 mb-3">Aufgabe ${i+1}</h4>
                         <div class="text-creme-200 mb-4 text-sm md:text-base">${ex.q}</div>
                         <details class="group">
@@ -433,7 +700,7 @@
                         </details>
                     </div>`;
             });
-            html += `</div></div>`;
+            html += `</div></div></div>`;
             return html;
         }
 
@@ -453,15 +720,12 @@
 
         function renderInteractive(list, key) {
             INT_STORE[key] = list;
-            let html = `<div class="max-w-5xl mx-auto"><div class="mt-10 bg-mocha-800 p-6 md:p-8 rounded-2xl shadow-lg border border-mocha-600">
-                <h3 class="text-2xl font-bold text-gold-400 mb-2 flex items-center gap-2">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                    Interaktive Aufgaben
-                </h3>
+            let html = `<div class="max-w-5xl mx-auto"><div class="blatt mt-10 bg-mocha-800 p-6 md:p-8 rounded-2xl shadow-lg border border-mocha-600">
+                <h3 class="text-2xl font-bold text-gold-400 mb-2">Interaktive Aufgaben</h3>
                 <p class="text-creme-300 text-sm mb-6">Trage deine Lösung ein und klicke auf <strong class="text-[#22201c]">Prüfen</strong> – du bekommst sofort Rückmeldung.</p>
-                <div class="space-y-6">`;
+                <div class="aufgaben-liste">`;
             list.forEach((ex, i) => {
-                html += `<div class="int-card bg-mocha-900 p-5 rounded-xl border border-mocha-600 shadow-inner">
+                html += `<div class="int-card aufgabe-abschnitt">
                     <h4 class="font-bold text-creme-100 mb-3">Aufgabe ${i + 1}</h4>
                     <div class="text-creme-200 mb-4 text-sm md:text-base">${ex.q}</div>
                     <div class="mb-1">${renderIntInputs(ex, key, i)}</div>
@@ -564,7 +828,7 @@
         function checkInteractive(key, i) {
             const ex = INT_STORE[key][i];
             const tol = ex.tol != null ? ex.tol : 1e-6;
-            const okMsg = ex.okMsg || 'Richtig! ✓';
+            const okMsg = ex.okMsg || 'Richtig!';
             const badMsg = ex.badMsg || 'Noch nicht ganz – rechne nochmal nach oder schau dir den Lösungsweg an.';
 
             if (ex.type === 'choice') {
@@ -615,6 +879,7 @@
             if (INTERACTIVE[activeTopicId]) {
                 mainDiv.insertAdjacentHTML('beforeend', renderInteractive(INTERACTIVE[activeTopicId], activeTopicId));
             }
+            kapitelGestalten();
 
             const initActiveCanvas = () => {
                 setTimeout(() => {
@@ -1551,16 +1816,16 @@
                     <div class="bg-mocha-800 p-6 md:p-8 rounded-2xl shadow-lg border border-mocha-600 mb-8">
                         <p class="text-lg text-creme-200 mb-6">Wenn ein Spurpunkt auf einer Achse liegt, müssen die Werte der beiden anderen Achsen automatisch Null sein!</p>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                            <div class="bg-[#eef4f9] border border-[#cdddea] rounded-xl p-5">
-                                <h4 class="text-[#2b6ca3] font-bold mb-2">Spurpunkt X-Achse ($S_1$)</h4>
+                            <div class="bg-[#fdf3f1] border border-[#f1c9c1] rounded-xl p-5">
+                                <h4 class="text-[#a23227] font-bold mb-2">Spurpunkt X-Achse ($S_1$)</h4>
                                 <p class="text-sm text-creme-200 mb-2">Um den Schnittpunkt mit der $x_1$-Achse zu finden, setze die <strong class="text-creme-100">$x_2$- und $x_3$-Koordinate auf Null</strong>.</p>
                             </div>
                             <div class="bg-[#eef8f1] border border-[#b9e0c8] rounded-xl p-5">
                                 <h4 class="text-[#1f6e43] font-bold mb-2">Spurpunkt Y-Achse ($S_2$)</h4>
                                 <p class="text-sm text-creme-200 mb-2">Um den Schnittpunkt mit der $x_2$-Achse zu finden, setze die <strong class="text-creme-100">$x_1$- und $x_3$-Koordinate auf Null</strong>.</p>
                             </div>
-                            <div class="bg-[#fdf3f1] border border-[#f1c9c1] rounded-xl p-5 md:col-span-2 lg:col-span-1">
-                                <h4 class="text-[#a23227] font-bold mb-2">Spurpunkt Z-Achse ($S_3$)</h4>
+                            <div class="bg-[#eef4f9] border border-[#cdddea] rounded-xl p-5 md:col-span-2 lg:col-span-1">
+                                <h4 class="text-[#2b6ca3] font-bold mb-2">Spurpunkt Z-Achse ($S_3$)</h4>
                                 <p class="text-sm text-creme-200 mb-2">Um den Schnittpunkt mit der $x_3$-Achse zu finden, setze die <strong class="text-creme-100">$x_1$- und $x_2$-Koordinate auf Null</strong>.</p>
                             </div>
                         </div>
@@ -2911,8 +3176,10 @@
         document.addEventListener('DOMContentLoaded', () => {
             const gewuenscht = topicFromHash();
             if (gewuenscht) activeTopicId = gewuenscht;
+            besucht.add(activeTopicId);
             renderNav();
             renderContent();
+            document.getElementById('main-content').addEventListener('scroll', lesefortschritt, { passive: true });
             const toggle = document.getElementById('navToggle');
             if (toggle) toggle.onclick = () => setNavOpen(document.getElementById('nav-container').classList.contains('hidden'));
             // Zurück und Vorwärts im Browser sowie von außen gesetzte Adressen
