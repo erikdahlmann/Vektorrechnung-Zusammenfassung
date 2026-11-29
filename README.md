@@ -1,47 +1,26 @@
-# Vektorrechnung – Zusammenfassung & Übungen
+# Vektorgeometrie im Raum – Zusammenfassung und Übungen
 
-Interaktive Lernwebsite zur analytischen Geometrie / Vektorrechnung für die Abiturvorbereitung.
+Interaktive Lernwebsite zur analytischen Geometrie für den Mathe-LK Q1 (Abitur NRW).
 
 ## Inhalt
 
-17 Kapitel, jeweils mit Erklärungen, Visualisierungen, Musterlösungsaufgaben und interaktiven Aufgaben mit Sofortkorrektur:
+19 Kapitel in sechs Teilen. Jedes Kapitel nutzt nur, was vorher erklärt wurde.
 
-1. Das 3D-Koordinatensystem
-2. Abstand zwischen Punkten
-3. Der Vektorbegriff
-4. Rechnen mit Vektoren
-5. Kollinearität / Lineare Abhängigkeit
-6. Die Gerade in Parameterform
-7. Lagebeziehungen zwischen Geraden
-8. Die Ebene in Parameterform
-9. Lineare Gleichungssysteme
-10. Lage Gerade und Ebene
-11. Das Skalarprodukt
-12. Winkel zwischen Geraden
-13. Winkel Gerade und Ebene
-14. Ebenen in Normalenform
-15. Ebenen in Koordinatenform
-16. Spurpunkte von Ebenen
-17. Abstandsprobleme
+1. **Grundlagen:** 3D-Koordinatensystem, Abstand, Vektorbegriff, Rechnen mit Vektoren, Kollinearität
+2. **Geraden:** Parameterform, lineare Gleichungssysteme, Lagebeziehungen
+3. **Ebenen:** Parameterform, Skalarprodukt, Normalenform, Koordinatenform, Spurpunkte, Lage Gerade und Ebene, Lage zweier Ebenen (mit Schnittgerade und Winkel zwischen Ebenen)
+4. **Winkel:** zwischen Geraden, zwischen Gerade und Ebene
+5. **Abstände:** Punkt–Ebene, Punkt–Gerade, parallele und windschiefe Geraden, jeweils mit mehreren Lösungswegen
+6. **Training:** zwei Aufgaben im Stil des Abiturs (Pyramidenzelt, Flugbahnen)
 
-### Kapitel 17 im Detail
-
-Das Abstandskapitel behandelt alle vier Fälle mit jeweils mehreren Lösungswegen:
-
-- **A – Punkt/Ebene:** Lotfußpunktverfahren (inkl. Spiegelpunkt) und Hesse'sche Normalenform
-- **B – Punkt/Gerade:** Hilfsebene, Laufpunkt-Bedingung, Flächenformel über das Kreuzprodukt
-- **C – Parallele Geraden:** Skalarprodukt-Ansatz und Flächenformel
-- **D – Windschiefe Geraden:** Hilfsebene + HNF, geschlossener Vektorzug mit LGS (liefert beide Lotfußpunkte) und Spatprodukt-Formel
+Jedes Kapitel hat Erklärungen, drehbare 3D-Zeichnungen, Übungsaufgaben mit Musterlösung und interaktive Aufgaben mit Sofortkorrektur in drei Stufen (Basis, Standard, Abiturniveau).
 
 ## Technik
 
-Eine einzige, in sich geschlossene HTML-Datei:
+- `src/` enthält die Quellen, `python3 build.py` baut daraus die eine `index.html`.
+- `src/raum3d.js`: eigene kleine 3D-Zeichenmaschine (Canvas, Parallelprojektion). Die Zeichnungen lassen sich mit Maus oder Finger drehen, Konstruktionen zeichnen sich Schritt für Schritt, Regler verändern Parameter.
+- `src/szenen.js`: was in jeder Zeichnung zu sehen ist.
+- Tailwind CSS und MathJax 3 über CDN, die Kapitelbilder liegen in `bilder/`.
+- Kapitel sind über die Adresse ansteuerbar, z. B. `#abstandsprobleme`.
 
-- [Tailwind CSS](https://tailwindcss.com/) über CDN
-- [MathJax 3](https://www.mathjax.org/) für den Formelsatz
-- Canvas- und SVG-Grafiken für die Visualisierungen
-- Interaktive Aufgaben mit Auto-Korrektur (Vektor-, Zahlen-, Mehrfeld- und Multiple-Choice-Eingaben, deutsche Komma-Schreibweise wird akzeptiert)
-
-## Nutzung
-
-Die Seite läuft ohne Installation und ohne Server – `index.html` genügt. Für den Formelsatz und das Styling wird eine Internetverbindung benötigt (CDN).
+Erik Dahlmann · Paul-Klee-Gymnasium Overath
