@@ -77,7 +77,6 @@
             const thema = topics[idx], teil = TEILE[thema.teil];
             if (head) {
                 const titel = esc(head.querySelector('h2').textContent.trim());
-                head.style.backgroundImage = `url('bilder/${teil.bild}.webp')`;
                 head.innerHTML = `<div class="kopf-zeile"><span class="kopf-nummer">${idx + 1}</span><span class="kopf-teil t${thema.teil}">${teil.name}</span></div>
                     <h2>${titel}</h2><p>${esc(thema.text)}</p>`;
                 head.classList.toggle('neu', neu);

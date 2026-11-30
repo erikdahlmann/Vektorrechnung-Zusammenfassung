@@ -20,7 +20,7 @@ Jedes Kapitel hat Erklärungen, drehbare 3D-Zeichnungen, Übungsaufgaben mit Mus
 - `src/` enthält die Quellen, `python3 build.py` baut daraus die eine `index.html`.
 - `src/raum3d.js`: eigene kleine 3D-Zeichenmaschine (Canvas, Parallelprojektion). Die Zeichnungen lassen sich mit Maus oder Finger drehen, Konstruktionen zeichnen sich Schritt für Schritt, Regler verändern Parameter.
 - `src/szenen.js`: was in jeder Zeichnung zu sehen ist.
-- Tailwind CSS und MathJax 3 über CDN, die Kapitelbilder liegen in `bilder/`.
+- Tailwind CSS und MathJax 3 über CDN.
 - Kapitel sind über die Adresse ansteuerbar, z. B. `#abstandsprobleme`.
 
 Erik Dahlmann · Paul-Klee-Gymnasium Overath
