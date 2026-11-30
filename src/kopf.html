@@ -59,11 +59,11 @@
       a { color: var(--blau); }
 
       /* ---------- Formeln (MathJax) ---------- */
-      mjx-container { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
+      /* Nur abgesetzte Formeln dürfen in sich scrollen. Bei Formeln im Text würde overflow die Grundlinie nach unten verschieben. */
+      mjx-container[display="true"] { max-width: 100% !important; overflow-x: auto !important; overflow-y: hidden !important; }
       mjx-container[display="true"] { padding-bottom: .4rem; font-size: 1.15rem !important; }
       @media (max-width: 860px) { mjx-container[display="true"] { font-size: 1.05rem !important; } }
-      mjx-container:not([display="true"]) { display: inline-block !important; vertical-align: middle; scrollbar-width: none; }
-      mjx-container:not([display="true"])::-webkit-scrollbar { display: none; }
+      mjx-container:not([display="true"]) { overflow: visible !important; }
       mjx-container[display="true"]::-webkit-scrollbar { height: 5px; }
       mjx-container[display="true"]::-webkit-scrollbar-thumb { background: var(--linie); border-radius: 3px; }
       mjx-assistive-mml { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
@@ -130,8 +130,8 @@
       .kopf-von { font-size: 14px; font-weight: 600; color: var(--grau); }
       .topic-head h2 { margin: 2px 0 6px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; line-height: 1.08; color: var(--tinte); text-wrap: balance; }
       .topic-head p { margin: 0; font-size: 18px; color: #4a4752; max-width: 34em; }
-      .t1 { background: var(--gruen); } .t2 { background: var(--blau); } .t3 { background: #b07a2a; }
-      .t4 { background: var(--rot); } .t5 { background: #8a4f9e; } .t6 { background: var(--tinte); }
+      .t1 { background: #2f7a5c; } .t2 { background: var(--blau); } .t3 { background: #8a5d1c; }
+      .t4 { background: #b84a28; } .t5 { background: #8a4f9e; } .t6 { background: var(--tinte); }
       .topic-head.neu h2, .topic-head.neu p, .topic-head.neu .kopf-zeile { animation: kopfEin .7s var(--ease-out) backwards; }
       .topic-head.neu p { animation-delay: .08s; } .topic-head.neu h2 { animation-delay: .04s; }
       .topic-head.neu { animation: bildEin 1.1s var(--ease-out) backwards; }
@@ -213,7 +213,7 @@
       .aufgabe-kopf { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
       .aufgabe-kopf h4 { margin: 0; font-weight: 700; }
       .stufe { padding: 2px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; }
-      .s1 { background: var(--gruen); } .s2 { background: var(--blau); } .s3 { background: var(--rot); }
+      .s1 { background: #2f7a5c; } .s2 { background: var(--blau); } .s3 { background: #b84a28; }
       .aufgabe-szene { position: relative; width: 100%; max-width: 480px; aspect-ratio: 4 / 3; margin: 10px 0 14px; border: 1px solid var(--linie); border-radius: 16px; overflow: hidden; background: #fdfcf9; }
       .aufgabe-szene[hidden] { display: none; }
       #main-content details { border-radius: 14px; border: 1px solid var(--linie); background: #fcfbf8; margin-top: 10px; }

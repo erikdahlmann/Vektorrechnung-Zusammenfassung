@@ -49,7 +49,7 @@
                 },
                 {
                     q: "Gegeben sind die Punkte $A(2|0|5)$ und $M(4|3|1)$. $M$ ist der exakte Mittelpunkt der Strecke zwischen $A$ und einem unbekannten Punkt $B$. Berechne die Koordinaten von $B$.",
-                    a: "Der Mittelpunkt liegt genau auf der Hälfte. Der Weg von $A$ nach $M$ muss also nochmal von $M$ nach $B$ gegangen werden.<br>Differenz von $A$ zu $M$:<br>$x_1: 4 - 2 = +2$<br>$x_2: 3 - 0 = +3$<br>$x_3: 1 - 5 = -4$<br><br>Diese Differenz addieren wir auf $M$:<br>$B(4+2 | 3+3 | 1-4) \\Rightarrow <strong class='text-gold-300'>B(6|6|-3)</strong>$"
+                    a: "Der Mittelpunkt liegt genau auf der Hälfte. Der Weg von $A$ nach $M$ muss also nochmal von $M$ nach $B$ gegangen werden.<br>Differenz von $A$ zu $M$:<br>$x_1: 4 - 2 = +2$<br>$x_2: 3 - 0 = +3$<br>$x_3: 1 - 5 = -4$<br><br>Diese Differenz addieren wir auf $M$:<br>$B(4+2 | 3+3 | 1-4) \\Rightarrow$ <strong class='text-gold-300'>$B(6|6|-3)$</strong>"
                 },
                 {
                     q: "Ein Würfel hat die Eckpunkte $A(0|0|0)$ und $G(4|4|4)$. Benenne die Koordinaten der restlichen 6 Eckpunkte.",
@@ -117,7 +117,7 @@
             let exercises = [
                 {
                     q: "Berechne den exakten Abstand zwischen den Punkten $A(1|0|-2)$ und $B(4|4|10)$.",
-                    a: "Wir setzen in die Abstandsformel ein:<br><br>$d(A,B) = \\sqrt{(4-1)^2 + (4-0)^2 + (10 - (-2))^2}$<br>$d(A,B) = \\sqrt{3^2 + 4^2 + 12^2}$<br>$d(A,B) = \\sqrt{9 + 16 + 144}$<br>$d(A,B) = \\sqrt{169} = <strong class='text-gold-300'>13</strong>$"
+                    a: "Wir setzen in die Abstandsformel ein:<br><br>$d(A,B) = \\sqrt{(4-1)^2 + (4-0)^2 + (10 - (-2))^2}$<br>$d(A,B) = \\sqrt{3^2 + 4^2 + 12^2}$<br>$d(A,B) = \\sqrt{9 + 16 + 144}$<br>$d(A,B) = \\sqrt{169} =$ <strong class='text-gold-300'>$13$</strong>"
                 },
                 {
                     q: "Prüfe rechnerisch, ob das Dreieck mit den Eckpunkten $P(1|2|3), Q(5|2|0)$ und $R(1|7|3)$ gleichschenklig ist.",
@@ -125,7 +125,7 @@
                 },
                 {
                     q: "Bestimme die fehlende Koordinate $x_3$ des Punktes $A(1|2|x_3)$, sodass er vom Punkt $B(1|5|4)$ genau den Abstand $d = 5$ besitzt.",
-                    a: "Wir setzen in die Abstandsformel ein und setzen das Ergebnis mit 5 gleich:<br>$5 = \\sqrt{(1-1)^2 + (5-2)^2 + (4-x_3)^2}$<br>$5 = \\sqrt{9 + (4-x_3)^2}$ <em class='text-mocha-300'>| Quadrieren</em><br>$25 = 9 + (4-x_3)^2$ <em class='text-mocha-300'>| -9</em><br>$16 = (4-x_3)^2$ <em class='text-mocha-300'>| Wurzel ziehen</em><br><br>Fall 1: $4 = 4 - x_3 \\Rightarrow <strong class='text-gold-300'>x_3 = 0</strong>$<br>Fall 2: $-4 = 4 - x_3 \\Rightarrow <strong class='text-gold-300'>x_3 = 8</strong>$<br>Beide Punkte erfüllen die Bedingung."
+                    a: "Wir setzen in die Abstandsformel ein und setzen das Ergebnis mit 5 gleich:<br>$5 = \\sqrt{(1-1)^2 + (5-2)^2 + (4-x_3)^2}$<br>$5 = \\sqrt{9 + (4-x_3)^2}$ <em class='text-mocha-300'>| Quadrieren</em><br>$25 = 9 + (4-x_3)^2$ <em class='text-mocha-300'>| -9</em><br>$16 = (4-x_3)^2$ <em class='text-mocha-300'>| Wurzel ziehen</em><br><br>Fall 1: $4 = 4 - x_3 \\Rightarrow$ <strong class='text-gold-300'>$x_3 = 0$</strong><br>Fall 2: $-4 = 4 - x_3 \\Rightarrow$ <strong class='text-gold-300'>$x_3 = 8$</strong><br>Beide Punkte erfüllen die Bedingung."
                 }
             ];
             return html + renderExercises(exercises);
@@ -179,7 +179,7 @@
             let exercises = [
                 {
                     q: "Bestimme den Verbindungsvektor $\\vec{PQ}$ und seinen Gegenvektor $\\vec{QP}$ für die Punkte $P(2|-1|4)$ und $Q(5|2|-2)$.",
-                    a: "Spitze minus Fuß rechnend gilt:<br>$\\vec{PQ} = \\begin{pmatrix} 5-2 \\\\ 2-(-1) \\\\ -2-4 \\end{pmatrix} = <strong class='text-gold-300'>\\begin{pmatrix} 3 \\\\ 3 \\\\ -6 \\end{pmatrix}</strong>$<br><br>Der Gegenvektor hat exakt umgedrehte Vorzeichen:<br>$\\vec{QP} = <strong class='text-[#c0392b]'>\\begin{pmatrix} -3 \\\\ -3 \\\\ 6 \\end{pmatrix}</strong>$"
+                    a: "Spitze minus Fuß rechnend gilt:<br>$\\vec{PQ} = \\begin{pmatrix} 5-2 \\\\ 2-(-1) \\\\ -2-4 \\end{pmatrix} =$ <strong class='text-gold-300'>$\\begin{pmatrix} 3 \\\\ 3 \\\\ -6 \\end{pmatrix}$</strong><br><br>Der Gegenvektor hat exakt umgedrehte Vorzeichen:<br>$\\vec{QP} =$ <strong class='text-[#c0392b]'>$\\begin{pmatrix} -3 \\\\ -3 \\\\ 6 \\end{pmatrix}$</strong>"
                 },
                 {
                     q: "Gegeben sind die Punkte $A(1|2|3)$ und $B(4|6|2)$ sowie $C(-2|0|5)$ und $D(1|4|4)$. Zeige, dass die Vektoren $\\vec{AB}$ und $\\vec{CD}$ den gleichen Repräsentanten (also denselben Vektor) beschreiben.",
@@ -292,7 +292,7 @@
             let exercises = [
                 {
                     q: "Gegeben sind $\\vec{a} = \\begin{pmatrix} 2 \\\\ -1 \\\\ 4 \\end{pmatrix}$ und $\\vec{b} = \\begin{pmatrix} 0 \\\\ 3 \\\\ 1 \\end{pmatrix}$. Berechne den Vektor $\\vec{x} = 2\\vec{a} - 3\\vec{b}$.",
-                    a: "Wir setzen die Vektoren ein und multiplizieren komponentenweise:<br><br>$\\vec{x} = 2 \\begin{pmatrix} 2 \\\\ -1 \\\\ 4 \\end{pmatrix} - 3 \\begin{pmatrix} 0 \\\\ 3 \\\\ 1 \\end{pmatrix}$<br><br>$\\vec{x} = \\begin{pmatrix} 4 \\\\ -2 \\\\ 8 \\end{pmatrix} - \\begin{pmatrix} 0 \\\\ 9 \\\\ 3 \\end{pmatrix} = <strong class='text-gold-300'>\\begin{pmatrix} 4 \\\\ -11 \\\\ 5 \\end{pmatrix}</strong>$"
+                    a: "Wir setzen die Vektoren ein und multiplizieren komponentenweise:<br><br>$\\vec{x} = 2 \\begin{pmatrix} 2 \\\\ -1 \\\\ 4 \\end{pmatrix} - 3 \\begin{pmatrix} 0 \\\\ 3 \\\\ 1 \\end{pmatrix}$<br><br>$\\vec{x} = \\begin{pmatrix} 4 \\\\ -2 \\\\ 8 \\end{pmatrix} - \\begin{pmatrix} 0 \\\\ 9 \\\\ 3 \\end{pmatrix} =$ <strong class='text-gold-300'>$\\begin{pmatrix} 4 \\\\ -11 \\\\ 5 \\end{pmatrix}$</strong>"
                 },
                 {
                     q: "Begründe mit einer Vektorkette (Pfadregel), dass für den Mittelpunkt $M$ der Strecke $\\overline{AB}$ gilt: $\\vec{OM} = \\vec{OA} + \\frac{1}{2}\\vec{AB}$",
@@ -300,7 +300,7 @@
                 },
                 {
                     q: "Drei Kräfte greifen an einem Punkt an: $\\vec{F}_1 = \\begin{pmatrix} 5 \\\\ 0 \\\\ -2 \\end{pmatrix}$, $\\vec{F}_2 = \\begin{pmatrix} -2 \\\\ 4 \\\\ 1 \\end{pmatrix}$. Bestimme die Kraft $\\vec{F}_3$, sodass sich alle Kräfte aufheben (Kräftegleichgewicht).",
-                    a: "Ein Kräftegleichgewicht bedeutet, dass die Summe aller Vektoren den Nullvektor ergeben muss:<br>$\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0}$<br><br>$\\vec{F}_3 = - \\vec{F}_1 - \\vec{F}_2$<br>$\\vec{F}_3 = \\begin{pmatrix} -5 \\\\ 0 \\\\ 2 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ -4 \\\\ -1 \\end{pmatrix} = <strong class='text-gold-300'>\\begin{pmatrix} -3 \\\\ -4 \\\\ 1 \\end{pmatrix}</strong>$"
+                    a: "Ein Kräftegleichgewicht bedeutet, dass die Summe aller Vektoren den Nullvektor ergeben muss:<br>$\\vec{F}_1 + \\vec{F}_2 + \\vec{F}_3 = \\vec{0}$<br><br>$\\vec{F}_3 = - \\vec{F}_1 - \\vec{F}_2$<br>$\\vec{F}_3 = \\begin{pmatrix} -5 \\\\ 0 \\\\ 2 \\end{pmatrix} + \\begin{pmatrix} 2 \\\\ -4 \\\\ -1 \\end{pmatrix} =$ <strong class='text-gold-300'>$\\begin{pmatrix} -3 \\\\ -4 \\\\ 1 \\end{pmatrix}$</strong>"
                 }
             ];
             return html + renderExercises(exercises);
@@ -365,7 +365,7 @@
                 },
                 {
                     q: "Für welchen Wert des Parameters $t$ sind die Vektoren $\\vec{u} = \\begin{pmatrix} 4 \\\\ t \\\\ 2 \\end{pmatrix}$ und $\\vec{v} = \\begin{pmatrix} 10 \\\\ 15 \\\\ 5 \\end{pmatrix}$ linear abhängig?",
-                    a: "Linear abhängig = kollinear. Wir setzen an: $\\vec{v} = k \\cdot \\vec{u}$<br><br>I: $\\quad 10 = k \\cdot 4 \\Rightarrow k = 2.5$<br>III: $\\quad 5 = k \\cdot 2 \\Rightarrow k = 2.5$<br><br>Mit diesem gesicherten $k$ gehen wir in die zweite Zeile:<br>II: $\\quad 15 = 2.5 \\cdot t$<br>$t = \\frac{15}{2.5} = <strong class='text-gold-300'>6</strong>$"
+                    a: "Linear abhängig = kollinear. Wir setzen an: $\\vec{v} = k \\cdot \\vec{u}$<br><br>I: $\\quad 10 = k \\cdot 4 \\Rightarrow k = 2.5$<br>III: $\\quad 5 = k \\cdot 2 \\Rightarrow k = 2.5$<br><br>Mit diesem gesicherten $k$ gehen wir in die zweite Zeile:<br>II: $\\quad 15 = 2.5 \\cdot t$<br>$t = \\frac{15}{2.5} =$ <strong class='text-gold-300'>$6$</strong>"
                 }
             ];
             return html + renderExercises(exercises);
@@ -724,7 +724,7 @@
             let exercises = [
                 {
                     q: "Berechne den Schnittwinkel der Geraden $g: \\vec{x} = r \\begin{pmatrix} 2 \\\\ 1 \\\\ 2 \\end{pmatrix}$ und $h: \\vec{x} = s \\begin{pmatrix} -1 \\\\ 4 \\\\ 8 \\end{pmatrix}$.",
-                    a: "1. Skalarprodukt der Richtungsvektoren:<br>$\\vec{u} \\cdot \\vec{v} = 2(-1) + 1(4) + 2(8) = 18$<br><br>2. Längen der Vektoren:<br>$|\\vec{u}| = \\sqrt{2^2 + 1^2 + 2^2} = \\sqrt{9} = 3$<br>$|\\vec{v}| = \\sqrt{(-1)^2 + 4^2 + 8^2} = \\sqrt{81} = 9$<br><br>3. In die Formel einsetzen:<br>$\\cos(\\alpha) = \\frac{|18|}{3 \\cdot 9} = \\frac{18}{27} = \\frac{2}{3}$<br><br>4. Winkel berechnen:<br>$\\alpha = \\cos^{-1}(2/3) \\approx <strong class='text-gold-300'>48.19^\\circ</strong>$"
+                    a: "1. Skalarprodukt der Richtungsvektoren:<br>$\\vec{u} \\cdot \\vec{v} = 2(-1) + 1(4) + 2(8) = 18$<br><br>2. Längen der Vektoren:<br>$|\\vec{u}| = \\sqrt{2^2 + 1^2 + 2^2} = \\sqrt{9} = 3$<br>$|\\vec{v}| = \\sqrt{(-1)^2 + 4^2 + 8^2} = \\sqrt{81} = 9$<br><br>3. In die Formel einsetzen:<br>$\\cos(\\alpha) = \\frac{|18|}{3 \\cdot 9} = \\frac{18}{27} = \\frac{2}{3}$<br><br>4. Winkel berechnen:<br>$\\alpha = \\cos^{-1}(2/3) \\approx$ <strong class='text-gold-300'>$48.19^\\circ$</strong>"
                 },
                 {
                     q: "Warum benötigt man für die Schnittwinkelberechnung zweier Geraden nicht deren Stützvektoren?",
@@ -732,7 +732,7 @@
                 },
                 {
                     q: "Die Diagonalen eines Rechtecks schneiden sich. Die Richtungsvektoren der Diagonalen sind $\\vec{u} = \\begin{pmatrix} 4 \\\\ 3 \\\\ 0 \\end{pmatrix}$ und $\\vec{v} = \\begin{pmatrix} 4 \\\\ -3 \\\\ 0 \\end{pmatrix}$. Unter welchem Winkel schneiden sie sich?",
-                    a: "Skalarprodukt: $\\vec{u} \\cdot \\vec{v} = 4(4) + 3(-3) + 0 = 7$<br>Längen: $|\\vec{u}| = \\sqrt{16+9} = 5$ und $|\\vec{v}| = \\sqrt{16+9} = 5$<br><br>$\\cos(\\alpha) = \\frac{|7|}{5 \\cdot 5} = \\frac{7}{25} = 0.28$<br>$\\alpha = \\cos^{-1}(0.28) \\approx <strong class='text-gold-300'>73.74^\\circ</strong>$"
+                    a: "Skalarprodukt: $\\vec{u} \\cdot \\vec{v} = 4(4) + 3(-3) + 0 = 7$<br>Längen: $|\\vec{u}| = \\sqrt{16+9} = 5$ und $|\\vec{v}| = \\sqrt{16+9} = 5$<br><br>$\\cos(\\alpha) = \\frac{|7|}{5 \\cdot 5} = \\frac{7}{25} = 0.28$<br>$\\alpha = \\cos^{-1}(0.28) \\approx$ <strong class='text-gold-300'>$73.74^\\circ$</strong>"
                 }
             ];
             return html + renderExercises(exercises);
@@ -768,11 +768,11 @@
             let exercises = [
                 {
                     q: "Unter welchem Winkel trifft die Gerade $g: \\vec{x} = r \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$ auf die $x_1x_2$-Ebene (den Boden)?",
-                    a: "Der Normalenvektor des Bodens zeigt senkrecht nach oben, also $\\vec{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}$.<br><br>Wir berechnen:<br>$\\vec{u} \\cdot \\vec{n} = 1$<br>$|\\vec{u}| = \\sqrt{3}$<br>$|\\vec{n}| = 1$<br><br>Formel mit Sinus:<br>$\\sin(\\alpha) = \\frac{|1|}{\\sqrt{3} \\cdot 1} \\approx 0.577$<br>$\\alpha = \\sin^{-1}(0.577) \\approx <strong class='text-gold-300'>35.26^\\circ</strong>$"
+                    a: "Der Normalenvektor des Bodens zeigt senkrecht nach oben, also $\\vec{n} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 1 \\end{pmatrix}$.<br><br>Wir berechnen:<br>$\\vec{u} \\cdot \\vec{n} = 1$<br>$|\\vec{u}| = \\sqrt{3}$<br>$|\\vec{n}| = 1$<br><br>Formel mit Sinus:<br>$\\sin(\\alpha) = \\frac{|1|}{\\sqrt{3} \\cdot 1} \\approx 0.577$<br>$\\alpha = \\sin^{-1}(0.577) \\approx$ <strong class='text-gold-300'>$35.26^\\circ$</strong>"
                 },
                 {
                     q: "Ein Sonnenstrahl fällt entlang der Geraden $s: \\vec{x} = r \\begin{pmatrix} 2 \\\\ -3 \\\\ -6 \\end{pmatrix}$ auf das Dachfeld $E: 4x_1 + 4x_2 + 7x_3 = 20$. Berechne den Einfallswinkel auf dem Dach.",
-                    a: "Der Normalenvektor des Daches lässt sich ablesen: $\\vec{n} = \\begin{pmatrix} 4 \\\\ 4 \\\\ 7 \\end{pmatrix}$.<br>Richtungsvektor Strahl: $\\vec{u} = \\begin{pmatrix} 2 \\\\ -3 \\\\ -6 \\end{pmatrix}$.<br><br>$\\vec{u} \\cdot \\vec{n} = 8 - 12 - 42 = -46$<br>$|\\vec{u}| = \\sqrt{49} = 7$<br>$|\\vec{n}| = \\sqrt{81} = 9$<br><br>$\\sin(\\alpha) = \\frac{|-46|}{7 \\cdot 9} = \\frac{46}{63} \\approx 0.730$<br>$\\alpha = \\sin^{-1}(46/63) \\approx <strong class='text-gold-300'>46.9^\\circ</strong>$"
+                    a: "Der Normalenvektor des Daches lässt sich ablesen: $\\vec{n} = \\begin{pmatrix} 4 \\\\ 4 \\\\ 7 \\end{pmatrix}$.<br>Richtungsvektor Strahl: $\\vec{u} = \\begin{pmatrix} 2 \\\\ -3 \\\\ -6 \\end{pmatrix}$.<br><br>$\\vec{u} \\cdot \\vec{n} = 8 - 12 - 42 = -46$<br>$|\\vec{u}| = \\sqrt{49} = 7$<br>$|\\vec{n}| = \\sqrt{81} = 9$<br><br>$\\sin(\\alpha) = \\frac{|-46|}{7 \\cdot 9} = \\frac{46}{63} \\approx 0.730$<br>$\\alpha = \\sin^{-1}(46/63) \\approx$ <strong class='text-gold-300'>$46.9^\\circ$</strong>"
                 },
                 {
                     q: "Erkläre anschaulich, was passiert, wenn bei der Winkelberechnung zwischen Gerade und Ebene der Zähler (also $\\vec{u} \\cdot \\vec{n}$) den Wert Null ergibt.",
@@ -943,7 +943,7 @@
             let exercises = [
                 {
                     q: "Berechne die Spurpunkte der Ebene $E: 4x_1 - 2x_2 + 5x_3 = 20$.",
-                    a: "Wir setzen jeweils zwei Variablen null:<br><br>$S_1$: ($x_2=0, x_3=0$)<br>$4x_1 = 20 \\Rightarrow x_1 = 5 \\Rightarrow <strong class='text-[#2b6ca3]'>S_1(5|0|0)</strong>$<br><br>$S_2$: ($x_1=0, x_3=0$)<br>$-2x_2 = 20 \\Rightarrow x_2 = -10 \\Rightarrow <strong class='text-[#1f6e43]'>S_2(0|-10|0)</strong>$<br><br>$S_3$: ($x_1=0, x_2=0$)<br>$5x_3 = 20 \\Rightarrow x_3 = 4 \\Rightarrow <strong class='text-[#c0392b]'>S_3(0|0|4)</strong>$"
+                    a: "Wir setzen jeweils zwei Variablen null:<br><br>$S_1$: ($x_2=0, x_3=0$)<br>$4x_1 = 20 \\Rightarrow x_1 = 5 \\Rightarrow$ <strong class='text-[#2b6ca3]'>$S_1(5|0|0)$</strong><br><br>$S_2$: ($x_1=0, x_3=0$)<br>$-2x_2 = 20 \\Rightarrow x_2 = -10 \\Rightarrow$ <strong class='text-[#1f6e43]'>$S_2(0|-10|0)$</strong><br><br>$S_3$: ($x_1=0, x_2=0$)<br>$5x_3 = 20 \\Rightarrow x_3 = 4 \\Rightarrow$ <strong class='text-[#c0392b]'>$S_3(0|0|4)$</strong>"
                 },
                 {
                     q: "Was fällt an der Gleichung $E: 3x_1 + 6x_3 = 18$ auf? Berechne die Spurpunkte und interpretiere das Ergebnis geometrisch.",
@@ -951,7 +951,7 @@
                 },
                 {
                     q: "Die Ebene $E$ schneidet die Achsen in $S_1(2|0|0), S_2(0|4|0)$ und $S_3(0|0|5)$. Berechne das Volumen der Pyramide, die vom Koordinatenursprung und dem Spurdreieck gebildet wird. Formel: $V = \\frac{1}{6} \\cdot a \\cdot b \\cdot c$.",
-                    a: "Die Werte $a, b, c$ entsprechen den Achsenabschnitten der Spurpunkte, da die Pyramide in der Ecke des Koordinatensystems liegt und somit rechtwinklig ist.<br><br>$a = 2$<br>$b = 4$<br>$c = 5$<br><br>$V = \\frac{1}{6} \\cdot 2 \\cdot 4 \\cdot 5 = \\frac{40}{6} = <strong class='text-gold-300'>\\frac{20}{3} \\approx 6.67 \\text{ VE}</strong>$"
+                    a: "Die Werte $a, b, c$ entsprechen den Achsenabschnitten der Spurpunkte, da die Pyramide in der Ecke des Koordinatensystems liegt und somit rechtwinklig ist.<br><br>$a = 2$<br>$b = 4$<br>$c = 5$<br><br>$V = \\frac{1}{6} \\cdot 2 \\cdot 4 \\cdot 5 = \\frac{40}{6} =$ <strong class='text-gold-300'>$\\frac{20}{3} \\approx 6.67 \\text{ VE}$</strong>"
                 }
             ];
             return html + renderExercises(exercises);
